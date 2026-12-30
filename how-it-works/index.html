@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Our AI Sports Predictions Work | Sports Tips AI</title>
+<meta name="description" content="How Sports Tips AI predicts horse racing, tennis, darts, snooker, cricket, rugby union and Formula 1: the models, the data and their honest limits.">
+<link rel="canonical" href="https://sportstipsai.co.uk/how-it-works/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sports Tips AI">
+<meta property="og:title" content="How Our AI Sports Predictions Work">
+<meta property="og:description" content="How Sports Tips AI predicts horse racing, tennis, darts, snooker, cricket, rugby union and Formula 1: the models, the data and their honest limits.">
+<meta property="og:url" content="https://sportstipsai.co.uk/how-it-works/">
+<meta property="og:image" content="https://sportstipsai.co.uk/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=big-shoulders-display:700,800,900|barlow:400,500,600,700|barlow-condensed:500,600,700,800&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=19">
+<script>document.documentElement.className='js';if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(/(^|\.)sportstipsai\.co\.uk$/.test(location.hostname)){
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+if(localStorage.getItem('sta_consent')==='yes'){gtag('consent','update',{analytics_storage:'granted'});}
+gtag('js',new Date());gtag('config','G-3PS97206K7');
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-3PS97206K7';document.head.appendChild(s);
+}
+</script>
+</head>
+<body class="s-home">
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/" aria-label="Sports Tips AI home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd60a"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#ff3b30"/></svg><span>Sports Tips <b>AI</b></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="/racing/">Racing</a><a href="/tennis/">Tennis</a><a href="/darts/">Darts</a><a href="/snooker/">Snooker</a><a href="/cricket/">Cricket</a><a href="/rugby/">Rugby</a><a href="/f1/">F1</a><a href="/football/">Football</a><a href="/track-record/">Track record</a><a href="/accuracy/">Accuracy</a><a href="/how-it-works/">How it works</a></nav>
+  </div>
+</header>
+<div class="ticker" id="ticker" hidden aria-label="Latest AI picks"><span class="tk-label"><i></i>Live</span><div class="tk-track" id="tk-track"></div></div>
+<main class="wrap">
+
+<h1>How our AI predictions work</h1>
+<p class="lead">Each sport has its own model, trained on thousands of real results. Here is what goes into each one, in plain English.</p>
+<h2 id="racing">Horse racing</h2>
+<p>For every runner we score recent form (newest runs count most), the official rating against the rest of the field, fitness (days since the last run) and, in handicaps, weight. The scores become win chances that add up to 100% across the race. We also save every result, so the model learns which jockeys and trainers are in form and is tuned against real outcomes as the history grows.</p>
+<h2 id="tennis">Tennis</h2>
+<p>Tennis runs on a machine-learning model (LightGBM, a gradient-boosted decision tree method) trained on more than 116,000 professional matches since 2010. For every match it looks at about 60 things known before the first serve: surface ratings, world ranking, how many points each player has won on serve and return lately, break points saved and converted, how they hold serve at 4-4, tiebreak record, recent form, how much tennis they've played in the last fortnight, and their head-to-head.</p>
+<p>We tested it the honest way: month by month for 18 months, each month predicted by a model that had only seen the matches before it. Across 32,371 ATP, WTA and Challenger matches from July 2025 to December 2026 it picked the winner 67.7% of the time, up from 62.8% for the simple rating system it replaced. When it says 70%, the player wins about 7 times in 10, and if anything it errs on the cautious side.</p>
+<h2 id="darts">Darts</h2>
+<p>Darts starts from an Elo rating and each player's recent 3-dart averages. The averages give a chance of winning each leg, which we turn into a chance of winning the match for its exact length, in legs or sets, since longer matches favour the stronger player. A machine-learning model then adds recent form, rest and head-to-head, and the published number is a 50/50 mix of the two.</p>
+<h2 id="snooker">Snooker</h2>
+<p>Snooker runs on a machine-learning model (LightGBM) that combines a frame-by-frame rating with recent form, rest, head-to-head and match length, trained on every match in the major events of the last two seasons. In testing it picked the winner 65.7% of the time, up from 62.6% for the rating alone.</p>
+<h2 id="cricket">Cricket</h2>
+<p>Every player gets batting and bowling ratings for each format from men's matches since 2018 (internationals, leagues and domestic cricket): runs and dismissals per ball when batting, runs conceded and wickets per ball when bowling, with recent matches counting most. A team's strength comes from its XI's ratings, Elo ratings on results add a second opinion, and a machine-learning model (LightGBM) learns how the two combine into a win chance. Tests get their own home win, draw, away win model. We tested it match by match on 2025 and 2026: it beat Elo in T20 internationals and Tests, but not in ODIs, so ODIs use a simpler model that did. <a href="/cricket/">Full test results on the cricket page</a>.</p>
+<h2 id="rugby">Rugby union</h2>
+<p>Every international side gets an attack rating (points it scores against an average team) and a defence rating (points it stops), learned from results since 2015, with recent matches counting most and a home advantage. That gives an expected score for each match, and the usual spread of real results around it turns the margin into a win chance. Tournaments such as the Six Nations are simulated thousands of times. <a href="/rugby/">Test results on the rugby page</a>.</p>
+<h2 id="f1">Formula 1</h2>
+<p>Every driver has a skill rating and every car a pace rating, learned from finishing orders with a Plackett-Luce model (the standard way to rate competitors from rankings), with recent races counting most and cars carrying over only partly between seasons. Each race is simulated thousands of times with a retirement chance per car. The honest finding: once qualifying is done, the starting grid alone picks the winner better than our model does, and we say so on the <a href="/f1/">F1 page</a>.</p>
+<h2>What the confidence labels mean</h2>
+<p><strong>Strong</strong>: the model sees a clear favourite. <strong>Solid</strong>: a favourite, but with a real chance of an upset. <strong>Close call</strong> or <strong>Open race</strong>: the model sees little between the leading contenders.</p>
+<h2>Honest limits</h2>
+<p>Models do not know about late injuries, illness, motivation or the weather on the day, and every sport has upsets. That is why we publish every result on our <a href="/track-record/">track record</a> alongside what the model expected. If the model is well calibrated, picks we give 70% should win roughly 7 times in 10 over time, not every time.</p>
+<h2>Where the data comes from</h2>
+<p>Racecards and results: The Racing API. Tennis fixtures and results: api-tennis.com, with historical results from tennis-data.co.uk. Cricket: ball-by-ball data from Cricsheet, fixtures from Wikipedia. Formula 1: the Jolpica F1 API. Darts, snooker and rugby union draws, fixtures and results: Wikipedia, used under the CC BY-SA 4.0 licence.</p><p class="note">These are model estimates, not certainties. Upsets happen every day, and every result, right or wrong, goes on our <a href="/track-record/">track record</a>.</p>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd60a"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#ff3b30"/></svg> Sports Tips AI</p>
+        <p>AI predictions for horse racing, tennis, darts, snooker, cricket, rugby union and Formula 1. Every prediction is recorded, and every result is published on our <a href="/track-record/">track record</a>, wins and losses.</p>
+      </div>
+      <div>
+        <p class="foot-h">Sports</p>
+        <a href="/racing/">Racing tips</a><a href="/tennis/">Tennis predictions</a><a href="/darts/">Darts predictions</a><a href="/snooker/">Snooker predictions</a><a href="/cricket/">Cricket predictions</a><a href="/rugby/">Rugby predictions</a><a href="/f1/">F1 predictions</a><a href="/football/">Football predictions</a>
+      </div>
+      <div>
+        <p class="foot-h">About</p>
+        <a href="/how-it-works/">How it works</a><a href="/accuracy/">Accuracy</a><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      </div>
+    </div>
+    <div class="foot-safe">
+      <p>Our predictions are estimates from statistical models, not guarantees. Sport is unpredictable, which is why every result is published.</p>
+      <p class="small">Darts, snooker and rugby results include data from <a href="https://en.wikipedia.org/" rel="noopener" target="_blank">Wikipedia</a> (CC BY-SA 4.0). Racing data from The Racing API. Tennis data from api-tennis.com. F1 data from the Jolpica F1 API. Cricket data from Cricsheet (ODC-BY). Sports Tips AI is independent and not linked to any sport's governing body.</p>
+    </div>
+  </div>
+</footer>
+<div id="consent" class="consent" hidden>
+  <p>Can we use analytics cookies to see which pages are useful? No ads, and we never sell data. <a href="/privacy/">Details</a></p>
+  <div class="consent-b"><button type="button" data-consent="no" class="btn-ghost">No thanks</button><button type="button" data-consent="yes" class="btn">Accept</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
+<script src="/static/app.js?v=19" defer></script>
+
+</body>
+</html>
