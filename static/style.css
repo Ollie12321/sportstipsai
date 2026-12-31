@@ -481,3 +481,13 @@ body.s-cricket { --sport: #b38cff; } .card.sp-cricket { --c: #b38cff; }
 .fb-layer canvas { width: 100vw !important; height: 100vh !important; display: block; }
 
 main > .note:first-child { margin: 14px 0 0; }
+
+/* phones and readability (31 Dec 2026) */
+.no-js .ticker { display: none; }                         /* the ticker keeps its space while it loads, so the page never jumps */
+.tk-label, .hx-eyebrow i { background: #d3261b; }         /* darker red: white text on it is easy to read */
+.crumbs, .crumbs span { color: #9aa3b5; }
+.crumbs a { color: #d5dae4; }
+main p a:not(.btn):not(.btn-ghost):not(.pill), .note a, #consent p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.chart-panel, .chart-box { min-width: 0; max-width: 100%; overflow: hidden; }
+.chart-box canvas { max-width: 100% !important; }
+@media (max-width: 720px) { .tiles:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }

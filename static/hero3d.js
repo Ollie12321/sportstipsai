@@ -10,7 +10,8 @@ if (host) { try { init(); } catch (e) { console.warn('hero3d', e); } }
 function init() {
   const N = innerWidth < 700 ? 5000 : 9000;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const phone = innerWidth < 900;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(38, 1, .1, 100);
@@ -331,9 +332,13 @@ function init() {
   const clock = new THREE.Clock();
   morphTo(0, 0);
   let next = 4.2;
-  function frame() {
+  let last = 0, rested = false;
+  function frame(now = 0) {
     requestAnimationFrame(frame);
     if (!vis) return;
+    if (phone && now - last < 30) return;                   // phones: about 30 frames a second is plenty
+    if (scrollK > 1.3) { if (rested) return; rested = true; } else rested = false;   // scrolled past the hero: draw once more, then rest
+    last = now;
     const t = clock.getElapsedTime();
     mat.uniforms.uTime.value = t;
     if (!reduced && t > next) { morphTo((cur + 1) % shapes.length, t); next = t + 4.2; }

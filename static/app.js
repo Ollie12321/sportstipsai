@@ -44,7 +44,7 @@
     items = items.filter(function (i) { return !i.d || Date.parse(i.d) > Date.now(); });
     var main = items.filter(function (i) { return i.s === 'tennis'; });   // launched sports only, unless there is no tennis
     if (main.length) items = main;
-    if (!items.length) return;
+    if (!items.length) { tk.hidden = true; return; }
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var html = items.map(function (i) {
       return '<a class="tk-item" href="' + esc(i.u) + '"><span class="tk-s" style="background:' + C[i.s] + ';box-shadow:0 0 8px ' + C[i.s] + '"></span>' +
@@ -52,8 +52,7 @@
     }).join('');
     track.innerHTML = html + html;
     track.style.animationDuration = Math.max(40, items.length * 7) + 's';
-    tk.hidden = false;
-  }).catch(function () {});
+  }).catch(function () { tk.hidden = true; });
 })();
 
 // Motion: smooth scroll, reveals, bars, count-ups, card spotlight.
