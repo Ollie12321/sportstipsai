@@ -25,6 +25,15 @@
   if (reset) reset.addEventListener('click', function () { localStorage.removeItem('sta_consent'); box.hidden = false; });
 })();
 
+// Picks whose event has already started drop off the home page between site updates.
+(function () {
+  document.querySelectorAll('.card[data-start]').forEach(function (c) {
+    var t = Date.parse(c.getAttribute('data-start')); if (!t || t > Date.now()) return;
+    var s = c.closest('section'); c.remove();
+    if (s && !s.querySelector('.card')) s.remove();
+  });
+})();
+
 // Live picks ticker under the header.
 (function () {
   var tk = document.getElementById('ticker'), track = document.getElementById('tk-track');
@@ -32,6 +41,7 @@
   var C = { racing: '#f5b942', tennis: '#c6f432', darts: '#ff5a5f', snooker: '#2fd47a', rugby: '#6aa8ff', f1: '#ff2d55', cricket: '#b38cff' };
   var N = { racing: 'Racing', tennis: 'Tennis', darts: 'Darts', snooker: 'Snooker', rugby: 'Rugby', f1: 'F1', cricket: 'Cricket' };
   fetch('/static/ticker.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (items) {
+    items = items.filter(function (i) { return !i.d || Date.parse(i.d) > Date.now(); });
     if (!items.length) return;
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var html = items.map(function (i) {
