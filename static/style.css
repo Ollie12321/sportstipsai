@@ -479,3 +479,5 @@ body.s-cricket { --sport: #b38cff; } .card.sp-cricket { --c: #b38cff; }
 .fb-how .num { font-size: 3.4rem; z-index: 0; }
 .fb-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .fb-layer canvas { width: 100vw !important; height: 100vh !important; display: block; }
+
+main > .note:first-child { margin: 14px 0 0; }

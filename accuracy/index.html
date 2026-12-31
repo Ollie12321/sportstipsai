@@ -18,7 +18,7 @@
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=big-shoulders-display:700,800,900|barlow:400,500,600,700|barlow-condensed:500,600,700,800&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=21">
+<link rel="stylesheet" href="/static/style.css?v=22">
 <script>document.documentElement.className='js';if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
 
 <script>
@@ -85,7 +85,7 @@ Picks labelled Strong won 79% of the time.</p>
 <div class="table-wrap"><table class="narrow"><thead><tr><th>Matches</th><th>Tested</th><th>AI right</th><th>Elo right</th><th>AI log loss</th><th>Elo log loss</th></tr></thead><tbody><tr><td>T20 internationals</td><td>1,085</td><td><strong>73%</strong></td><td>70%</td><td>0.542</td><td>0.587</td></tr><tr><td>T20Is, top 12 nations</td><td>180</td><td><strong>68%</strong></td><td>67%</td><td>0.622</td><td>0.631</td></tr><tr><td>ODIs</td><td>257</td><td><strong>56%</strong></td><td>56%</td><td>0.696</td><td>0.677</td></tr><tr><td>Tests</td><td>73</td><td><strong>58%</strong></td><td>58%</td><td>0.900</td><td>0.914</td></tr></tbody></table></div></section><section class="block" id="f1"><h2>Formula 1</h2>
 <p>71 Grands Prix from 2024 to 2026, each predicted using only earlier races. Before qualifying, the AI's top three matched the real podium 51% of the time on average. After qualifying it got 64% of the podium right and ordered the whole field slightly better than the starting grid does (rank correlation 0.80 against 0.78).</p>
 <p>The honest part: for the winner alone, simply going by how often each grid slot has won before was a little better than our model after qualifying (log loss 1.39 against 1.44). So race-day winner chances lean on the grid, and the model earns its keep on the rest of the order and before qualifying, when there is no grid yet.</p></section>
-<section class="block"><h2>Horse racing</h2><p>Racing is not in this test yet: our free data does not include past racecards, so the racing model is being judged live instead. Every racing pick from now on goes on the <a href="/track-record/#racing">track record</a>.</p></section>
+<section class="block"><h2>Horse racing</h2><p>Racing is not in this test yet: our free data does not include past racecards, so the racing model is being judged live instead. Every racing pick from now on goes on the <a href="/track-record/racing/">racing record</a>.</p></section>
 <section class="block"><h2>The small print</h2><ul>
 <li>The first months of data were used only to warm the ratings up, and were not scored.</li>
 <li>For darts and snooker, the machine-learning model is retrained before each event on everything earlier, and scored on the last two thirds of our data. Which version to run (machine learning alone for snooker, a 50/50 mix with the rating model for darts) was chosen using these same matches, so the live track record is the true test from here.</li>
@@ -97,11 +97,11 @@ Picks labelled Strong won 79% of the time.</p>
     <div class="foot-grid">
       <div>
         <p class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd60a"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#ff3b30"/></svg> Sports Tips AI</p>
-        <p>AI predictions for tennis, darts, snooker, cricket, rugby union and Formula 1, with horse racing in testing. Every prediction is recorded, and every result is published on our <a href="/track-record/">track record</a>, wins and losses.</p>
+        <p>AI tennis predictions, with darts, snooker, cricket, rugby union, Formula 1 and horse racing in testing. Every prediction is recorded, and every result is published on our <a href="/track-record/">track record</a>, wins and losses.</p>
       </div>
       <div>
         <p class="foot-h">Sports</p>
-        <a href="/tennis/">Tennis predictions</a><a href="/darts/">Darts predictions</a><a href="/snooker/">Snooker predictions</a><a href="/cricket/">Cricket predictions</a><a href="/rugby/">Rugby predictions</a><a href="/f1/">F1 predictions</a><a href="/football/">Football predictions</a><a href="/racing/">Racing tips (in testing)</a>
+        <a href="/tennis/">Tennis predictions</a><a href="/darts/">Darts predictions</a><a href="/snooker/">Snooker predictions</a><a href="/cricket/">Cricket predictions</a><a href="/rugby/">Rugby predictions</a><a href="/f1/">F1 predictions</a><a href="/football/">Football predictions</a><a href="/racing/">Racing tips</a>
       </div>
       <div>
         <p class="foot-h">About</p>
@@ -123,7 +123,7 @@ Picks labelled Strong won 79% of the time.</p>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/app.js?v=21" defer></script>
+<script src="/static/app.js?v=22" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script><script src="/static/charts.js?v=7" defer></script>
 </body>
 </html>
