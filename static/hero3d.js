@@ -111,7 +111,7 @@ function init() {
     }
     return [v[0] * r * .995, v[1] * r * .995, v[2] * r * .995, best < .925 ? C('#5d6e8f') : C('#1d2740')];
   });
-  const shapes = [{ k: 'race', d: racing, c: '#f5b942' }, { k: 'fixture', d: football, c: '#38bdf8' }, { k: 'match', d: tennis, c: '#c6f432' }, { k: 'leg', d: darts, c: '#ff5a5f' }, { k: 'frame', d: snooker, c: '#2fd47a' },
+  const shapes = [{ k: 'match', d: tennis, c: '#c6f432' }, { k: 'fixture', d: football, c: '#38bdf8' }, { k: 'leg', d: darts, c: '#ff5a5f' }, { k: 'frame', d: snooker, c: '#2fd47a' },
                   { k: 'Test', d: cricket, c: '#b38cff' }, { k: 'kick-off', d: rugby, c: '#6aa8ff' }, { k: 'Grand Prix', d: flag, c: '#ff2d55' }];
 
   // ---- particles

@@ -18,7 +18,7 @@
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=big-shoulders-display:700,800,900|barlow:400,500,600,700|barlow-condensed:500,600,700,800&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=20">
+<link rel="stylesheet" href="/static/style.css?v=21">
 <script>document.documentElement.className='js';if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
 
 <script>
@@ -36,13 +36,13 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
   <div class="wrap head-row">
     <a class="logo" href="/" aria-label="Sports Tips AI home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd60a"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#ff3b30"/></svg><span>Sports Tips <b>AI</b></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" class="nav"><a href="/racing/">Racing</a><a href="/tennis/">Tennis</a><a href="/darts/">Darts</a><a href="/snooker/">Snooker</a><a href="/cricket/">Cricket</a><a href="/rugby/">Rugby</a><a href="/f1/">F1</a><a href="/football/">Football</a><a href="/track-record/">Track record</a><a href="/accuracy/">Accuracy</a><a href="/how-it-works/">How it works</a></nav>
+    <nav id="nav" class="nav"><a href="/tennis/">Tennis</a><a href="/darts/">Darts</a><a href="/snooker/">Snooker</a><a href="/cricket/">Cricket</a><a href="/rugby/">Rugby</a><a href="/f1/">F1</a><a href="/racing/">Racing</a><a href="/football/">Football</a><a href="/track-record/">Track record</a><a href="/accuracy/">Accuracy</a><a href="/how-it-works/">How it works</a></nav>
   </div>
 </header>
 <div class="ticker" id="ticker" hidden aria-label="Latest AI picks"><span class="tk-label"><i></i>Live</span><div class="tk-track" id="tk-track"></div></div>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class=sep>/</span> <span aria-current="page">Accuracy</span></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sportstipsai.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Accuracy", "item": "https://sportstipsai.co.uk/accuracy/"}]}</script><h1>How accurate is our AI?</h1>
-<p class="lead">Before publishing a single pick we tested every model on 43,711 past matches. Each match was predicted using only results from before it was played, exactly as if the AI had been live at the time, then checked against what really happened.</p>
+<p class="lead">Before publishing a single pick we tested our tennis, darts and snooker models on 43,711 past matches. Each match was predicted using only results from before it was played, exactly as if the AI had been live at the time, then checked against what really happened.</p>
 <div class="tiles"><div class="tile"><span class="tile-n">68%</span><span class="tile-l">tennis picks right (32,371 matches)</span></div><div class="tile"><span class="tile-n">66%</span><span class="tile-l">darts picks right (5,974 matches)</span></div><div class="tile"><span class="tile-n">65%</span><span class="tile-l">snooker picks right (5,366 matches)</span></div></div>
 <p>The test that matters most is honesty: when the AI says a player has a 70% chance, they should win about 7 times in 10. The tables below show that, band by band. If the "AI said" and "Happened" columns match, the numbers can be trusted.</p>
 <section class="block" id="tennis"><h2>Tennis</h2>
@@ -97,11 +97,11 @@ Picks labelled Strong won 79% of the time.</p>
     <div class="foot-grid">
       <div>
         <p class="foot-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#ffd60a"/><path d="M6 22l6-7 5 4 9-11" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.6" fill="#ff3b30"/></svg> Sports Tips AI</p>
-        <p>AI predictions for horse racing, tennis, darts, snooker, cricket, rugby union and Formula 1. Every prediction is recorded, and every result is published on our <a href="/track-record/">track record</a>, wins and losses.</p>
+        <p>AI predictions for tennis, darts, snooker, cricket, rugby union and Formula 1, with horse racing in testing. Every prediction is recorded, and every result is published on our <a href="/track-record/">track record</a>, wins and losses.</p>
       </div>
       <div>
         <p class="foot-h">Sports</p>
-        <a href="/racing/">Racing tips</a><a href="/tennis/">Tennis predictions</a><a href="/darts/">Darts predictions</a><a href="/snooker/">Snooker predictions</a><a href="/cricket/">Cricket predictions</a><a href="/rugby/">Rugby predictions</a><a href="/f1/">F1 predictions</a><a href="/football/">Football predictions</a>
+        <a href="/tennis/">Tennis predictions</a><a href="/darts/">Darts predictions</a><a href="/snooker/">Snooker predictions</a><a href="/cricket/">Cricket predictions</a><a href="/rugby/">Rugby predictions</a><a href="/f1/">F1 predictions</a><a href="/football/">Football predictions</a><a href="/racing/">Racing tips (in testing)</a>
       </div>
       <div>
         <p class="foot-h">About</p>
@@ -123,7 +123,7 @@ Picks labelled Strong won 79% of the time.</p>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js" defer></script>
-<script src="/static/app.js?v=20" defer></script>
+<script src="/static/app.js?v=21" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script><script src="/static/charts.js?v=7" defer></script>
 </body>
 </html>
