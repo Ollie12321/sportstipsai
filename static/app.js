@@ -34,6 +34,76 @@
   });
 })();
 
+// In the tables a started match stays listed, marked as started until its result comes in.
+(function () {
+  document.querySelectorAll('tr[data-start]').forEach(function (r) {
+    var t = Date.parse(r.getAttribute('data-start')); if (!t || t > Date.now()) return;
+    var c = r.querySelector('.c-when'); if (c) c.textContent = 'Started, result soon';
+    r.classList.add('started');
+  });
+})();
+
+// Tennis page: find a player.
+(function () {
+  var box = document.querySelector('.finder'); if (!box) return;
+  var q = box.querySelector('input'), out = box.querySelector('.finder-out'), list = null;
+  function plain(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function load() { if (list) return Promise.resolve(); return fetch(box.getAttribute('data-src')).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { list = d; }); }
+  function show() {
+    load().then(function () {
+      var w = plain(q.value.trim()); out.textContent = ''; if (w.length < 2) return;
+      var hits = list.filter(function (p) { return plain(p[0]).indexOf(w) > -1; }).sort(function (a, b) { return ((' ' + plain(b[0])).indexOf(' ' + w) > -1) - ((' ' + plain(a[0])).indexOf(' ' + w) > -1); }).slice(0, 12);
+      hits.forEach(function (p) { var a = document.createElement('a'); a.className = 'chip'; a.href = p[1]; a.textContent = p[0]; out.appendChild(a); });
+      if (!hits.length) out.textContent = 'No player found. We cover the top 100 men and women, and anyone we have predicted.';
+    });
+  }
+  box.hidden = false; q.addEventListener('input', show);
+})();
+
+// Tennis page: a 9:16 image of one day's results, drawn in the browser and shared or saved.
+(function () {
+  var btns = document.querySelectorAll('.share-day');
+  if (!btns.length || !HTMLCanvasElement.prototype.toBlob) return;
+  function fit(g, text, max, size, font) { do { g.font = font.replace('$', size); size -= 2; } while (g.measureText(text).width > max && size > 20); }
+  function draw(d) {
+    var W = 1080, H = 1920, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H;
+    var D = '900 $px "Big Shoulders Display", Impact, sans-serif', B = '600 $px Barlow, Arial, sans-serif';
+    g.fillStyle = '#07080b'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#c6f432'; g.fillRect(0, 0, W, 14);
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = '#c6f432'; fit(g, 'AI TENNIS PREDICTIONS', 920, 64, D); g.fillText('AI TENNIS PREDICTIONS', 80, 250);
+    g.fillStyle = '#f4f5f7'; fit(g, d.day.toUpperCase(), 920, 84, D); g.fillText(d.day.toUpperCase(), 80, 340);
+    g.font = D.replace('$', 250); g.fillStyle = '#34d399'; g.fillText(d.right, 80, 590); var w1 = g.measureText(d.right).width;
+    g.font = D.replace('$', 70); g.fillText('RIGHT', 80 + w1 + 24, 590);
+    g.font = D.replace('$', 250); g.fillStyle = '#f87171'; g.fillText(d.wrong, 580, 590); var w2 = g.measureText(d.wrong).width;
+    g.font = D.replace('$', 70); g.fillText('WRONG', 580 + w2 + 24, 590);
+    d.rows.forEach(function (r, i) {
+      var y = 670 + i * 142;
+      g.fillStyle = '#11141a'; g.fillRect(80, y, 920, 126); g.fillStyle = r.ok ? '#34d399' : '#f87171'; g.fillRect(80, y, 12, 126);
+      g.fillStyle = '#f4f5f7'; fit(g, r.t, 690, 44, B); g.fillText(r.t, 120, y + 56);
+      g.fillStyle = '#9aa1b0'; fit(g, r.p, 690, 34, B); g.fillText(r.p, 120, y + 100);
+      g.fillStyle = r.ok ? '#34d399' : '#f87171'; g.font = D.replace('$', 46); g.textAlign = 'right'; g.fillText(r.ok ? 'RIGHT' : 'WRONG', 975, y + 79); g.textAlign = 'left';
+    });
+    g.fillStyle = '#ffd60a'; g.font = D.replace('$', 64); g.fillText('SPORTSTIPSAI.CO.UK', 80, 1620);
+    g.fillStyle = '#9aa1b0'; g.font = B.replace('$', 34); g.fillText('Every pick made before the match. Every result published.', 80, 1672);
+    return c;
+  }
+  btns.forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var d = JSON.parse(b.getAttribute('data-day'));
+      Promise.all(['900 64px "Big Shoulders Display"', '600 34px Barlow'].map(function (f) { return document.fonts ? document.fonts.load(f) : 0; })).catch(function () {}).then(function () {
+        draw(d).toBlob(function (blob) {
+          var name = 'ai-tennis-' + d.day.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png', file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
+          function save() { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); }
+          if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) navigator.share({ files: [file] }).catch(function (e) { if (e.name !== 'AbortError') save(); });
+          else save();
+        }, 'image/png');
+      });
+    });
+  });
+})();
+
 // Live picks ticker under the header.
 (function () {
   var tk = document.getElementById('ticker'), track = document.getElementById('tk-track');
