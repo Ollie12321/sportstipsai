@@ -509,3 +509,32 @@ main p a:not(.btn):not(.btn-ghost):not(.pill), .note a, #consent p a { text-deco
 .finder input { width: 100%; max-width: 460px; font: 500 1.05rem var(--font); color: var(--text); background: var(--solid); border: 1px solid var(--line-2); padding: 13px 14px; }
 .finder-out { margin-top: 12px; } .finder-out .chip { padding: 9px 12px; }
 tr.started { opacity: .6; }
+
+/* beat the AI and sharing (2 Jan 2027) */
+.no-js .js-only { display: none; }
+#beat { scroll-margin-top: 84px; }
+.beat { background: var(--solid); box-shadow: inset 0 0 0 1px var(--line); padding: 16px 18px; }
+.beat[hidden], #beat[hidden], .chip[hidden], .share-link[hidden] { display: none; }
+.beat-page { border-top: 4px solid var(--accent); padding: 22px 24px; margin: 0 0 22px; --c: var(--accent); }
+.beat-page .card-k { display: inline-flex; margin-bottom: 8px; }
+.beat-page h2 { margin: 0 0 12px; }
+.beat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.beat-m { display: flex; justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; margin: 0 0 12px; font-weight: 600; }
+.beat-m span { color: var(--muted); font-weight: 400; font-size: .92rem; }
+.beat-t { margin: 0 0 12px; }
+.beat-o { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.beat-pick { min-height: 54px; padding: 10px 12px; background: var(--solid-2); color: var(--text); border: 1px solid var(--line-2); font: 700 1.1rem/1.15 var(--cond); cursor: pointer; transition: background .15s, border-color .15s; }
+.beat-pick:hover { border-color: var(--sport); background: #222836; }
+.beat-row, .share-menu { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.beat-row .btn, .beat-row .btn-ghost, .share-menu .btn-ghost, .share-row .btn-ghost { padding: 11px 22px 11px 18px; font-size: .98rem; }
+.share-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.beat-change { background: none; border: 0; color: var(--muted); font: 500 .95rem var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 10px 6px; }
+.beat-more { margin: 14px 0 0; }
+.beat-friend { border-left: 4px solid var(--accent); background: var(--solid); padding: 14px 18px; font-size: 1.1rem; font-weight: 600; }
+.beat-score:not(:empty) { margin: 0 0 18px; }
+.beat-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 460px; background: var(--line); border: 1px solid var(--line); }
+.beat-nums div { background: var(--solid); padding: 14px 18px; } .beat-nums b { display: block; font: 800 3.4rem/1 var(--display); color: var(--sport); }
+.beat-nums span { font: 600 1rem var(--cond); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.beat-past { margin-top: 12px; } .beat-past summary { cursor: pointer; color: var(--muted); }
+.beat-past ul { list-style: none; margin: 10px 0 0; padding: 0; } .beat-past li { border-left: 3px solid var(--lost); padding: 6px 12px; margin-bottom: 6px; background: var(--solid); } .beat-past li.ok { border-color: var(--won); }
+.beat-past li span { display: block; color: var(--muted); font-size: .92rem; }
